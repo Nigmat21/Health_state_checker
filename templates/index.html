@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Оценка состояния</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <!-- Заголовок -->
+    <h1>Оценка состояния</h1>
+    <p class="description">Введите данные чтобы получить рекомендации</p>
+
+    <!-- Форма -->
+    <form method="POST">
+        <div class="form-field">
+            <div>Сон (часы):</div>
+            <input type="number" name="sleep" placeholder="Например, 7">
+        </div>
+
+        <div class="form-field">
+            <div>Уровень стресса (1-10):</div>
+            <input type="number" name="stress" placeholder="Например, 5">
+        </div>
+
+        <div class="form-field">
+            <div>Уровень усталости (1-10):</div>
+            <input type="number" name="fatigue" placeholder="Например, 4">
+        </div>
+
+        <div class="form-field">
+            <div>Приемы пищи:</div>
+            <input type="number" name="meals" placeholder="Например, 3">
+        </div>
+
+        <div class="form-field">
+            <div>Занимался сегодня спортом? (Да/Нет):</div>
+            <input type="text" name="sport" placeholder="Да или Нет">
+        </div>
+
+        <button type="submit">Анализировать</button>
+    </form>
+
+    <!-- Ошибки ввода -->
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <!-- Результаты анализа -->
+    {% if state %}
+    <div class="results {{ state }}">
+        <h3>Ваше состояние: {{ state }}</h3>
+        <h4>Рекомендации:</h4>
+        <ul>
+            {% for r in recs %}
+            <li>{{ r }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
